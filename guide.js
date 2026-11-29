@@ -1,6 +1,6 @@
 /* In-app User guide + About (Grown-ups area). Family edition: written for any family. */
 'use strict';
-const APP_VERSION = '0.3.2 (family beta)';
+const APP_VERSION = '0.3.3 (family beta)';
 const APP_DATE = 'November 2026';
 const APP_DEVELOPER = 'a parent, for families in our community';
 const MASCOT = () => (typeof S !== 'undefined' && S.mascotName) || 'Hoot';
@@ -24,7 +24,8 @@ const GUIDE = [
     <p><b>On an Android tablet</b>, then tap <b>Fix</b> next to each ⚠️ in <b>Tablet setup</b> (Home app, display over other apps, microphone, usage access…) and tick the apps your child may use after learning. The lock only works while Learning Gate is the tablet's <b>Home app</b>: a copy that isn't the Home app (for example a test copy next to another Learning Gate) never pulls itself in front of other apps. <b>On an iPad</b>, approve Screen Time and choose the apps that need learning first.</p>`],
   ['Web preview or tablet app?', `
     <p>The <b>web page</b> (in Safari or Chrome) has all the learning: questions, Pip's Stories, the bedtime story, real-book reading and challenges. It <b>can't lock the device</b>: a browser page can't stop a child from opening other apps.</p>
-    <ul><li>On an iPad or iPhone, keep your child in the page with <b>Guided Access</b> (Settings → Accessibility → Guided Access, then triple-click the side button).</li>
+    <ul><li><b>iPhone and iPad app (beta):</b> install Apple's free TestFlight app, then open https://testflight.apple.com/join/ef1TUVPk and tap Install. It has the same learning as the web page and keeps progress in the app. It doesn't lock other apps yet: use Guided Access (below).</li>
+    <li>On an iPad or iPhone, keep your child in the page with <b>Guided Access</b> (Settings → Accessibility → Guided Access, then triple-click the side button).</li>
     <li>The lock that keeps a tablet on Learning Gate until learning is done needs the <b>Android tablet app</b>, set as the tablet's Home app.</li>
     <li>On the web page the microphone starts <b>off</b> (see "Safety and privacy"); stories are read to your child instead. Turn it on in Grown-ups → Rules.</li>
     <li>Progress on the web page stays in that browser. Clearing the browser's website data erases it.</li></ul>`],
