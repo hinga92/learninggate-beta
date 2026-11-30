@@ -17,7 +17,7 @@ addScreen('setup', `<header class="phead"><h2>👋 Welcome to Learning Gate</h2>
 let WZ = null;   // the answers so far; copied into the settings only when the wizard is finished
 function wzDefaults() {
   const h = (typeof normHelpers === 'function' ? normHelpers() : (S.studyHelpers || [])).map(x => Object.assign({}, x));
-  return {i: 0, childName: S.childName || '', grade: S.grade || '1', mascotName: S.mascotName || 'Hoot', pin: '', pin2: '',
+  return {i: 0, childName: S.childName || '', grade: S.grade || '1', mascotName: S.mascotName || 'Hoot', pin: '', pin2: '', mode: 'child', pDev: '', pUrl: S.syncUrl || '', pKey: S.syncKey || '',
     helpName: S.helpName || '', helpPhone: S.helpPhone || '', helpers: h, bedtimeStart: S.bedtimeStart || '20:00', bedtimeEnd: S.bedtimeEnd || '07:00',
     btFrom: S.btFrom || '19:30', btTo: S.btTo || '20:45', dailyMaxMinutes: S.dailyMaxMinutes, minutesPerUnlock: S.minutesPerUnlock,
     questionsPerUnlock: S.questionsPerUnlock, classWords: (S.classWords || []).join(', ')};
@@ -25,7 +25,10 @@ function wzDefaults() {
 
 const WZ_STEPS = [
   {title: 'Welcome', html: () => `<div class="card hl wzhero"><div class="mascot">🦉</div>
-      <h3>Let's set up Learning Gate for your child</h3>
+      <h3>Whose device is this?</h3>
+      <div class="row wzroles"><button class="bigbtn2 ok" data-role="child">👧 My child's device</button><button class="bigbtn2 ghost" data-role="parent">📱 My phone (grown-up)</button></div>
+      <p class="muted">Pick <b>My phone</b> to follow your child's learning and send play time or a message from your own phone. Nothing on your phone gets locked.</p></div>
+      <div class="card"><h3>Let's set up Learning Gate for your child</h3>
       <p>This device will stay on a friendly learning screen. Your child answers a few questions or reads a real book to <b>earn play time</b> on the apps you choose.</p>
       ${Bridge.native ? '' : '<p class="note">🌐 <b>Web preview:</b> all the learning works here, but a web page can\'t lock the device. To keep your child on Learning Gate, use Guided Access on an iPad, or the Android tablet app. The microphone starts off; see the guide\'s "Safety and privacy".</p>'}
       <p>Setup takes about 3 minutes. You can change every answer later in <b>⚙ Grown-ups</b> (hold the ⚙ button for 1 second, then enter your PIN).</p>
@@ -99,16 +102,73 @@ const WZ_STEPS = [
       <li>Open <b>📖 User guide</b> at the top of Grown-ups any time.</li></ol></div>`; }}
 ];
 
+// ---- A grown-up's own phone: shows the child's progress and sends play time, a lock or a message. Never locks anything. ----
+const SHEET_URL_OK = v => /^https:\/\/script\.google(usercontent)?\.com\//.test(v || '');
+const PW_STEPS = [WZ_STEPS[0],
+  {title: 'Your phone', html: () => `<div class="card hl"><h3>📱 Your phone as the grown-up's dashboard</h3>
+      <p>Your phone shows what your child learned today and this week, their reading and levels, and lets you give play time, lock the device or send a message.</p>
+      <p>It works through your family's own Google Sheet (FAMILY_SETUP.md, about 10 minutes once, on a computer). Your child's device and your phone both connect to it.</p></div>
+    <div class="card"><h3>Two ways</h3><ol>
+      <li><b>No app needed:</b> on your child's device, open ⚙ Grown-ups → 📡 Progress sync → <b>📱 Pair a parent phone</b>, and scan the QR code with your phone's camera. Your dashboard opens; then tap Share → <b>Add to Home Screen</b>. You can close this app.</li>
+      <li><b>Use this app:</b> tap Next and type the web app URL and secret from your Sheet's script.</li></ol></div>`},
+  {title: 'Connect', html: w => `<div class="card"><h3>🔗 Connect to your Google Sheet</h3>
+      <label>Name of this phone <input id="pwDev" maxlength="30" value="${esc(w.pDev)}" placeholder="e.g. Mom's phone"></label>
+      <label>Web app URL <input id="pwUrl" autocapitalize="off" autocomplete="off" value="${esc(w.pUrl)}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+      <label>Secret <input id="pwKey" autocapitalize="off" autocomplete="off" value="${esc(w.pKey)}" placeholder="same as in the script"></label>
+      <p class="muted">Both are in step 4 of FAMILY_SETUP.md, and on your child's device in Grown-ups → 📡 Progress sync. The secret stays on this phone and only goes to your own Sheet.</p>
+      <label class="chk"><input id="pwSkip" type="checkbox" ${w.pSkip ? 'checked' : ''}> I don't have a Sheet yet, connect later</label></div>`,
+    save: w => { w.pDev = $('#pwDev').value.trim().replace(/[<>`"]/g, '').slice(0, 30); w.pUrl = $('#pwUrl').value.trim(); w.pKey = $('#pwKey').value.trim(); w.pSkip = $('#pwSkip').checked;
+      if (w.pSkip) return;
+      if (!SHEET_URL_OK(w.pUrl)) return 'The web app URL starts with https://script.google.com/ (copy it from your Sheet: Deploy → Manage deployments).';
+      if (w.pKey.length < 6) return 'Please type the secret from your Sheet\'s script (at least 6 characters).';
+      $('#wzErr').textContent = 'Checking your Sheet…';
+      return fetch(w.pUrl, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({key: w.pKey, action: 'link'})}).then(r => r.json())
+        .then(r => { if (r && r.ok) { w.hasRemotePin = !!r.hasPin; return ''; } return r && r.error === 'secret' ? 'The secret does not match your Sheet\'s script.' : 'Your Sheet answered, but its script is old. Update it to v0.3.2 or later (FAMILY_SETUP.md).'; })
+        .catch(() => 'Could not reach your Sheet. Check the internet connection and the web app URL (it must be the "Web app" deployment, access: Anyone).'); }},
+  {title: 'PINs', html: w => `<div class="card"><h3>🔐 A PIN for this phone</h3>
+      <p>4 or 6 digits. It protects the settings on this phone (your Sheet's link and secret). It stays on this phone.</p>
+      <label>New PIN <input id="wPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" value="${esc(w.pin)}"></label>
+      <label>Type it again <input id="wPin2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" value="${esc(w.pin2)}"></label></div>
+    ${w.pSkip ? '' : `<div class="card"><h3>🎮 Remote-control PIN ${w.hasRemotePin ? '(already set)' : ''}</h3>
+      <p>Needed to send <b>+ play time</b>, <b>lock</b> or a message. Your Sheet checks it. ${w.hasRemotePin ? 'Your Sheet already has one: leave this empty to keep it.' : 'Pick one now, or later in Grown-ups → 📡 Progress sync.'}</p>
+      <label>Remote-control PIN <input id="pwRc" type="password" inputmode="numeric" maxlength="6" autocomplete="off" value="${esc(w.rcPin || '')}" placeholder="optional"></label>
+      <p class="muted">Use a different PIN from the one on your child's devices.</p></div>`}`,
+    save: w => { w.pin = $('#wPin').value.trim(); w.pin2 = $('#wPin2').value.trim(); w.rcPin = $('#pwRc') ? $('#pwRc').value.trim() : '';
+      if (!PIN_RE.test(w.pin)) return 'The PIN must be 4 or 6 digits.';
+      if (EASY_PIN.test(w.pin)) return 'That PIN is too easy to guess. Please pick another.';
+      if (w.pin !== w.pin2) return 'The two PINs are different. Please type the same PIN twice.';
+      if (w.rcPin && !PIN_RE.test(w.rcPin)) return 'The remote-control PIN must be 4 or 6 digits.';
+      if (w.rcPin && EASY_PIN.test(w.rcPin)) return 'That remote-control PIN is too easy to guess. Please pick another.'; }},
+  {title: 'All set', html: w => `<div class="card hl"><h3>🎉 Your phone is ready</h3><ul>
+      <li>${w.pSkip ? 'Not connected yet: add your Sheet later in ⚙ Grown-ups → 📡 Progress sync.' : 'Connected to your Google Sheet. The home screen shows the dashboard.'}</li>
+      <li>${w.pSkip ? '' : w.rcPin ? 'Remote-control PIN: will be saved in your Sheet.' : w.hasRemotePin ? 'Remote-control PIN: already set in your Sheet.' : 'No remote-control PIN yet: you can watch progress, but set one before sending play time or a lock.'}</li>
+      <li>Nothing on this phone gets locked. To change anything, hold ⚙ for 1 second and enter your PIN.</li></ul></div>`}
+];
+const wzSteps = () => (WZ && WZ.mode === 'parent' ? PW_STEPS : WZ_STEPS);
+function finishParentWizard() {
+  const w = WZ;
+  Object.assign(S, {deviceRole: 'parent', deviceName: w.pDev || 'Parent\'s phone', setupDone: true, micOn: false});
+  if (!w.pSkip) { S.syncUrl = w.pUrl; S.syncKey = w.pKey; }
+  setPin(w.pin);
+  S.settingsT = Date.now(); saveAll();
+  WZ = null;
+  const go = () => renderHome();
+  if (w.rcPin && !w.pSkip) syncPost({action: 'setpin', pin: w.rcPin}).then(r => { if (!(r && r.ok)) alert('Could not save the remote-control PIN in your Sheet. Try again in Grown-ups → 📡 Progress sync.'); }).catch(() => alert('Could not reach your Sheet to save the remote-control PIN. Try again in Grown-ups → 📡 Progress sync.')).then(go);
+  else go();
+}
+
 function openSetupWizard() {
   if (!WZ) WZ = wzDefaults();
   renderWizard();
 }
 function renderWizard() {
-  const w = WZ, st = WZ_STEPS[w.i];
-  $('#wzStep').textContent = `Step ${w.i + 1} of ${WZ_STEPS.length} · ${st.title}`;
+  const w = WZ, steps = wzSteps(), st = steps[w.i];
+  $('#wzStep').textContent = `Step ${w.i + 1} of ${steps.length} · ${st.title}`;
   $('#wzBody').innerHTML = st.html(w); $('#wzErr').textContent = '';
   $('#wzBack').style.visibility = w.i ? '' : 'hidden';
-  $('#wzNext').textContent = w.i === 0 ? '🚀 Start' : w.i === WZ_STEPS.length - 1 ? '✔ Finish' : 'Next ➡';
+  $('#wzNext').textContent = w.i === steps.length - 1 ? '✔ Finish' : 'Next ➡';
+  $('#wzNext').style.display = w.i === 0 ? 'none' : '';   // the first step is answered with the two "whose device" buttons
+  document.querySelectorAll('[data-role]').forEach(b => b.onclick = () => { w.mode = b.dataset.role; w.i = 1; renderWizard(); });
   if ($('#wHSkip')) $('#wHSkip').onchange = () => { $('#wHFields').hidden = $('#wHSkip').checked; };
   document.querySelectorAll('[data-grade]').forEach(b => b.onclick = () => { w.childName = $('#wName').value; w.mascotName = $('#wOwl').value; w.grade = b.dataset.grade;
     if (w.questionsPerUnlock === S.questionsPerUnlock) w.questionsPerUnlock = w.grade === 'K' ? 3 : 5;
@@ -117,12 +177,17 @@ function renderWizard() {
   show('setup'); $('#setup').scrollTop = 0;
   const first = $('#wzBody input'); if (first && !first.value) setTimeout(() => { try { first.focus(); } catch (e) {} }, 50);
 }
+let wzBusy = false;
 function wzNext() {
-  const w = WZ, st = WZ_STEPS[w.i];
-  const err = st.save ? st.save(w) : '';
-  if (err) { $('#wzErr').textContent = '⚠️ ' + err; return; }
-  if (w.i < WZ_STEPS.length - 1) { w.i++; return renderWizard(); }
-  finishWizard();
+  if (wzBusy) return;
+  const w = WZ, steps = wzSteps(), st = steps[w.i];
+  wzBusy = true;
+  Promise.resolve(st.save ? st.save(w) : '').then(err => {
+    wzBusy = false;
+    if (err) { $('#wzErr').textContent = '⚠️ ' + err; return; }
+    if (w.i < steps.length - 1) { w.i++; return renderWizard(); }
+    if (w.mode === 'parent') finishParentWizard(); else finishWizard();
+  });
 }
 function finishWizard() {
   const w = WZ;
@@ -152,7 +217,10 @@ function applyGrade() {
   if (typeof SIGHT_SET !== 'undefined') [].concat(...SIGHT).forEach(x => SIGHT_SET.add(x.toLowerCase()));
 }
 $('#wzNext').onclick = wzNext;
-$('#wzBack').onclick = () => { const st = WZ_STEPS[WZ.i]; if (st.save) st.save(WZ); WZ.i = Math.max(0, WZ.i - 1); renderWizard(); };
+$('#wzBack').onclick = () => { if (wzBusy) return; const steps = wzSteps(), st = steps[WZ.i];
+  if (st.save && !(WZ.mode === 'parent' && st === PW_STEPS[2])) st.save(WZ);   // (don't check the Sheet when going back)
+  else if (st === PW_STEPS[2]) { WZ.pDev = $('#pwDev').value.trim(); WZ.pUrl = $('#pwUrl').value.trim(); WZ.pKey = $('#pwKey').value.trim(); WZ.pSkip = $('#pwSkip').checked; }
+  WZ.i = Math.max(WZ.rerun ? 1 : 0, WZ.i - 1); renderWizard(); };
 $('#wzBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); wzNext(); } });
 
 // ---- Grown-ups card: child, grade and sight words (and running the wizard again) ----
@@ -169,11 +237,23 @@ $('#wzBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.targe
     const rules = [...document.querySelectorAll('#parentBody .card')].find(c => c.querySelector('#sName'));
     if (rules && !$('#grCard')) rules.insertAdjacentHTML('beforebegin', card());
     if ($('#grWizard')) $('#grWizard').onclick = () => { if (!saveParent()) return; WZ = wzDefaults(); WZ.rerun = true; WZ.i = 1; renderWizard(); };
+    if (S.deviceRole === 'parent') { parentPhonePage(); return r; }
     try { setupFirst(); } catch (e) {}
     try { if (!(S.helpPhone || '').trim()) { const hc = [...document.querySelectorAll('#parentBody .card')].find(c => /Help button/.test((c.querySelector('h3') || {}).textContent || ''));
       if (hc && !hc.querySelector('.wznote')) { hc.classList.add('hl'); hc.querySelector('h3').insertAdjacentHTML('afterend', '<p class="wznote">⚠️ No Help contact yet. Add the name and phone number of the grown-up your child should call.</p>'); } } } catch (e) {}
     return r;
   };
+  // On a grown-up's phone, Grown-ups shows only what matters there: the guide, the PIN and the Sheet connection.
+  // The child's cards stay in the page (hidden) so saving works the same; switch "This device is" to see them.
+  function parentPhonePage() {
+    const keep = c => c.id === 'gdCard' || c.id === 'aboutCard' || c.querySelector('#pinNew, #sRole');   // (the web preview's "can't lock" note is about a child's device)
+    document.querySelectorAll('#parentBody > .card').forEach(c => { if (!keep(c)) c.hidden = true; });
+    const pin = $('#pinNew') && $('#pinNew').closest('.card');
+    if (pin && !$('#ppCard')) pin.insertAdjacentHTML('beforebegin', `<div class="card hl" id="ppCard"><h3>📱 This is a grown-up's phone</h3>
+      <p>It shows your child's progress and sends play time, a lock or a message. Nothing on this phone is locked.</p>
+      <p class="muted">Your child's settings (rules, apps, Help contact) are set on their own device. To use this device for a child instead, change <b>This device is</b> below and tap Save.</p></div>`);
+    const pc = $('#pinNew'); if (pc) pc.closest('.card').querySelector('.muted').textContent = 'The PIN protects the settings on this phone. It stays on this phone only and is never sent to your Sheet.';
+  }
   const prevSP = saveParent;
   saveParent = function () {
     if ($('#grSel')) { S.grade = GRADES.some(g => g[0] === $('#grSel').value) ? $('#grSel').value : '1'; S.classWords = uniqWords($('#grCW').value); applyGrade(); }

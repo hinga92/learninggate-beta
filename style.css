@@ -330,3 +330,9 @@ body.night,body.night #bedtime{background:#141a3a;color:#e8e4ff}
 .bg-space{background:linear-gradient(#2d2a5a,#5b4fa0);color:#fff}.bg-snow{background:linear-gradient(#eef6ff,#ffffff)}.bg-city{background:linear-gradient(#e6e6f2,#cfd6e6)}.bg-night{background:linear-gradient(#3a3570,#6b5fb0);color:#fff}
 .lvhead{font-size:28px;color:#5B3FA0}
 .note{background:#fff6dc;border-radius:12px;padding:10px 12px;font-size:16px;text-align:left}
+
+/* v0.4: whose device + pairing a grown-up's phone */
+.wzroles{justify-content:center;flex-wrap:wrap}
+.pairbox{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;margin-top:10px}
+.pairqr{width:240px;height:240px;max-width:100%;flex:none;border-radius:8px}
+.pairbox>div{flex:1;min-width:220px}

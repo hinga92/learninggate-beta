@@ -73,14 +73,18 @@ Settings and progress now follow your child between devices. Each family Sheet a
 
 ## 6. Open the dashboard on your phone
 
+**Easiest (v0.4): pair with a QR code.** On your child's device, open ⚙ Grown-ups → **📡 Progress sync** → **📱 Pair a parent phone**. Point your phone's camera at the QR code and tap the link: your dashboard opens. Then **Share → Add to Home Screen** (iPhone, Safari) or **⋮ → Add to Home screen** (Android, Chrome). The QR code shows for 2 minutes and never contains your SECRET. If you haven't set a remote-control PIN yet, do step 2 below once on the dashboard.
+
+**Or by hand:**
+
 1. On your phone, open the **Web app URL** in **Safari** (iPhone) or **Chrome** (Android).
 2. **Set up once:** paste your **SECRET** and choose a **remote-control PIN** (4 or 6 digits) for remote commands. Use a **different** PIN from the grown-up PIN on your child's devices: that one never leaves the devices, and this one is kept (scrambled) in your script.
 3. The dashboard gives you a **personal link**. Tap **Copy**, open it in Safari or Chrome, then **Share → Add to Home Screen**.
 4. From now on, the Home Screen icon opens straight to your child's progress. Commands (give play time, lock, messages) ask for your remote-control PIN. Five wrong tries lock commands for a few minutes.
 
-Anyone who has the personal link can *see* the progress, so keep it to yourself. If a phone is lost, open the dashboard and tap **🔗 Make a new link** at the bottom; the old link stops working.
+Anyone who has the personal link can *see* the progress, so keep it to yourself (a co-parent can pair too). If a phone is lost, open the dashboard and tap **🔗 Make a new link** at the bottom; the old link stops working.
 
-*(Alternative: install Learning Gate on your own phone and choose **Parent's phone** in the Progress sync card. The app's home screen then becomes the dashboard. Set the remote-control PIN there with **Set remote-control PIN**, or use the one you chose in step 2.)*
+**Or the Learning Gate app on your phone:** install it (iPhone: TestFlight link in the user guide), and on the first screen choose **📱 My phone (grown-up)**. Type the web app URL and SECRET, a PIN for the phone, and (optional) the remote-control PIN. The app's home screen becomes the dashboard and nothing on your phone is locked. A phone already set up as a child's device can switch: Grown-ups → 📡 Progress sync → This device is: **Parent's phone**.
 
 ---
 

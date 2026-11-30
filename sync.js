@@ -104,8 +104,42 @@ function syncCard(st) {
     ${S.deviceRole === 'parent' ? `<label>Remote-control PIN <input id="sDashPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="4 or 6 digits"></label><button class="small-btn" id="sDashPinSet">Set remote-control PIN</button>
     <p class="muted" id="sDashNote">Remote commands (+ play, lock, messages) need this PIN, checked by your Sheet. It is the same PIN as on the phone dashboard. Use a different one from the PIN on your child's devices: their PIN never leaves those devices.</p>` : ''}
     <p class="muted">${syncReady() ? (S.deviceRole === 'parent' ? 'Ready: the home screen shows the dashboard.' : (P.lastSync ? 'Last sent ' + ago(P.lastSync) + '.' : 'Not sent yet.') + (syncStatus === 'offline' ? ' Offline right now; it will retry.' : '')) : 'Not connected. Optional: see FAMILY_SETUP.md (make your own copy of the Sheet, about 10 minutes). Without it, everything works on this device only.'}</p>
-    <div class="row"><button class="small-btn" id="sTest">Save and send now</button>${S.deviceRole === 'parent' ? '<button class="small-btn" id="sView">Open dashboard</button>' : ''}</div></div>`;
+    <div class="row"><button class="small-btn" id="sTest">Save and send now</button>${S.deviceRole === 'parent' ? '<button class="small-btn" id="sView">Open dashboard</button>' : syncReady() ? '<button class="small-btn ok" id="sPair">📱 Pair a parent phone</button>' : ''}</div><div id="pairBox"></div></div>`;
 }
+
+// ---------- pairing a grown-up's phone (on the child's device, inside Grown-ups) ----------
+// Shows the dashboard's personal link as a QR code for 2 minutes. The link lets a phone SEE progress;
+// sending play time, a lock or a message also needs the remote-control PIN. The SECRET is never in the code.
+let pairTimer = 0;
+function hidePair() { clearInterval(pairTimer); pairTimer = 0; const b = $('#pairBox'); if (b) b.innerHTML = ''; }
+function qrSvg(text) {
+  const q = qrcode(0, 'M'); q.addData(text); q.make();
+  const n = q.getModuleCount(), m = 4; let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + m} ${r + m}h1v1h-1z`;
+  return `<svg class="pairqr" viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" role="img" aria-label="QR code for your dashboard link" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+function showPair() {
+  const box = $('#pairBox'); if (!box) return;
+  if (!saveParent() || !syncReady()) return;
+  box.innerHTML = '<p class="muted">Getting your dashboard link…</p>';
+  syncPost({action: 'link'}).then(r => {
+    if (!r || !r.ok || !r.url) { box.innerHTML = `<p class="note">${r && r.error === 'secret' ? 'The secret does not match your Sheet\'s script.' : 'Your Sheet script is old: update it to v0.3.2 or later (FAMILY_SETUP.md).'}</p>`; return; }
+    let left = 120;
+    box.innerHTML = `<div class="pairbox">${qrSvg(r.url)}<div><h3>Scan this with your phone's camera</h3><ol>
+      <li>Open the camera on your phone and point it at the code. Tap the link that appears.</li>
+      <li>Your dashboard opens. Tap <b>Share → Add to Home Screen</b> (iPhone, Safari) or <b>⋮ → Add to Home screen</b> (Android, Chrome).</li>
+      ${r.hasPin ? '<li>To send play time, a lock or a message, use your remote-control PIN.</li>' : '<li>No remote-control PIN yet: set one in the dashboard (or in the app on your phone) before sending play time or a lock.</li>'}</ol>
+      <p class="muted">Anyone with this link can see progress, so scan it only on your own phone. Lost a phone? Make a new link at the bottom of the dashboard. Prefer the app on your phone? Install Learning Gate there and choose <b>📱 My phone (grown-up)</b>.</p>
+      <div class="row"><button class="small-btn" id="pairCopy">📋 Copy link</button><button class="small-btn" id="pairHide">Hide</button><span class="muted" id="pairLeft"></span></div></div></div>`;
+    $('#pairHide').onclick = hidePair;
+    $('#pairCopy').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(r.url) : Promise.reject()).then(() => { $('#pairCopy').textContent = '✅ Copied'; }).catch(() => { prompt('Copy your dashboard link:', r.url); }); };
+    const tick = () => { if (!$('#pairLeft')) return hidePair(); if (left <= 0) return hidePair(); $('#pairLeft').textContent = `Hides in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; left--; };
+    clearInterval(pairTimer); tick(); pairTimer = setInterval(tick, 1000);
+  }).catch(() => { box.innerHTML = '<p class="note">Could not reach your Sheet. Check the internet connection and the web app URL.</p>'; });
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) hidePair(); });
+const _renderParentPair = renderParent;
+renderParent = function () { hidePair(); const r = _renderParentPair.apply(this, arguments); if ($('#sPair')) $('#sPair').onclick = showPair; return r; };
 function saveSyncSettings() {
   if (!$('#sUrl')) return;
   S.deviceRole = $('#sRole').value; S.deviceName = $('#sDev').value.trim(); S.syncUrl = $('#sUrl').value.trim(); S.syncKey = $('#sKey').value.trim();

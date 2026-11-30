@@ -1,6 +1,6 @@
 /* In-app User guide + About (Grown-ups area). Family edition: written for any family. */
 'use strict';
-const APP_VERSION = '0.3.3 (family beta)';
+const APP_VERSION = '0.4 (family beta)';
 const APP_DATE = 'November 2026';
 const APP_DEVELOPER = 'a parent, for families in our community';
 const MASCOT = () => (typeof S !== 'undefined' && S.mascotName) || 'Hoot';
@@ -14,7 +14,8 @@ const GUIDE = [
     <li><b>Optional, your own Google Sheet</b> ("family kit"): shares progress between devices, gives you a dashboard on your phone with remote control, and sends a weekly email. It lives in <b>your</b> Google account; nobody else, including the people who make the app, can see it.</li></ul>
     <p>Questions follow the California standards for each grade, Kindergarten to Grade 5 (Common Core math and English, which most US states share, CA NGSS science and CA History–Social Science, plus arts and health). ${Object.keys(SKILLS).length} skills in all; each child only sees the ones for their grade. Skills your child finds hard come up more often, and each skill has its own level (see "Sight words and levels").</p>`],
   ['First-time setup', `
-    <p>The first time the app opens, a short <b>setup wizard</b> asks for:</p>
+    <p>The first time the app opens, it asks <b>whose device is this?</b> Pick <b>👧 My child's device</b> for your child's tablet, iPad or iPhone, or <b>📱 My phone (grown-up)</b> for your own phone (see "Your own phone: progress and remote control").</p>
+    <p>For a child's device, a short <b>setup wizard</b> asks for:</p>
     <ol><li>Your child's first name (or a nickname) and grade: <b>Kindergarten to Grade 5</b>.</li>
     <li>A <b>grown-up PIN</b> of 4 or 6 digits (6 is stronger). It stays on that device; each device has its own.</li>
     <li>Who your child calls with the 🆘 Help button (or <b>Skip for now</b> and add it later), and up to 3 optional <b>study-call helpers</b> (name and WhatsApp number).</li>
@@ -108,8 +109,18 @@ const GUIDE = [
     <ul><li><b>One progress on every device</b> (tablet and iPad share stars, trophies, levels, words, books and settings).</li>
     <li>A <b>dashboard on your phone</b> with remote control: +15/+30 minutes of play, minutes to earn, lock now, and quick messages. Commands need your <b>remote-control PIN</b>, which you set once on the phone dashboard (or in the app on your phone: 📡 Progress sync → Set remote-control PIN). Use a different PIN from the one on your child's devices.</li>
     <li>A <b>weekly email</b> on Sunday afternoon to you (and anyone you add to REPORT_TO in the script).</li></ul>
-    <p><b>How:</b> follow <b>FAMILY_SETUP.md</b> (about 10 minutes): make a copy of the Sheet in your Google account, paste the script, set your own long SECRET, deploy it as a web app, then paste the web app URL and SECRET in <b>📡 Progress sync</b> on each device. On your phone choose <b>Parent's phone</b>.</p>
+    <p><b>How:</b> follow <b>FAMILY_SETUP.md</b> (about 10 minutes): make a copy of the Sheet in your Google account, paste the script, set your own long SECRET, deploy it as a web app, then paste the web app URL and SECRET in <b>📡 Progress sync</b> on each child device. For your own phone, see the next topic.</p>
     <p>The data stays in your Google Drive. Keep the Sheet's sharing <b>Restricted</b>, and don't rename its tabs.</p>`],
+  ['Your own phone: progress and remote control', `
+    <p>You can follow __KID__'s learning on your own iPhone or Android phone, and send play time, a lock or a message, the same way from anywhere. It needs your family's Google Sheet (above). Nothing on your phone is ever locked.</p>
+    <p><b>Way 1, no app needed (easiest):</b></p>
+    <ol><li>On __KID__'s device, open ⚙ Grown-ups → <b>📡 Progress sync</b> and tap <b>📱 Pair a parent phone</b>. A QR code appears for 2 minutes.</li>
+    <li>Point your phone's camera at it and tap the link. Your <b>dashboard</b> opens.</li>
+    <li>Tap <b>Share → Add to Home Screen</b> (iPhone, Safari) or <b>⋮ → Add to Home screen</b> (Android, Chrome). It now opens like an app.</li></ol>
+    <p><b>Way 2, the Learning Gate app on your phone:</b> install it (iPhone: the TestFlight link above), choose <b>📱 My phone (grown-up)</b>, then type the web app URL and secret from your Sheet. Its home screen becomes the dashboard. Already set up as a child's device? Grown-ups → 📡 Progress sync → <b>This device is: Parent's phone</b>.</p>
+    <ul><li><b>Remote-control PIN:</b> sending + play time, a lock or a message needs it. Set it once, on the dashboard or in the app's setup. Use a different PIN from the one on __KID__'s devices.</li>
+    <li>The dashboard link lets someone <b>see</b> progress, so scan it only on your own phone (a co-parent can scan it too). The QR code never contains your SECRET. Lost a phone? Tap <b>🔗 Make a new link</b> at the bottom of the dashboard; the old link stops working.</li>
+    <li><b>iPhone and iPad:</b> a phone can send play time and messages to an Android tablet. The iPhone/iPad beta can't lock an iPad yet.</li></ul>`],
   ['Safety and privacy', `
     <p><b>What Learning Gate collects:</b> nothing by default. No ads, no tracking, no outside analytics, no account with us, and the people who make Learning Gate never see your child's data.</p>
     <ul><li><b>On the device:</b> what you type in (your child's first name, grade, Help and helper phone numbers) and your child's progress. It stays on that device.</li>
@@ -130,6 +141,8 @@ const GUIDE = [
     <li><b>Forgot the PIN:</b> the PIN can't be recovered. Remove and reinstall the app (progress on this device is lost unless it was shared to your Sheet).</li>
     <li><b>Progress sync says it couldn't send:</b> check the internet, that the URL ends in <b>/exec</b>, and that the SECRET is exactly the one in your script.</li>
     <li><b>After updating to 0.3.2, sync or remote control stopped working:</b> paste the new <b>LearningGateSync.gs</b> into your Sheet's script and deploy a new version (FAMILY_SETUP.md, "Updating"). Then set a remote-control PIN on your phone.</li>
+    <li><b>The QR code doesn't open on my phone:</b> make sure the phone has internet, then try <b>📋 Copy link</b> and send the link to yourself. If it says the script is old, update it (FAMILY_SETUP.md, "Updating").</li>
+    <li><b>My phone set itself up as a child's device:</b> Grown-ups → 📡 Progress sync → This device is: <b>Parent's phone</b>, then Save.</li>
     <li><b>Dashboard shows no devices:</b> finish one learning session on a device with sync on.</li>
     <li><b>Read-aloud or stories never hear your child:</b> check that 🎤 <b>Use the microphone</b> is on in Rules, then allow the microphone in Tablet setup (iPad: Settings → Learning Gate → Microphone and Speech Recognition).</li>
     <li><b>No 🌙 button:</b> it only shows during story time, and can be switched off in the 🌙 Bedtime story card.</li>

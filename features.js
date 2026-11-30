@@ -268,10 +268,10 @@ function renderRemote(d, snaps) {
   const label = c => c.type === 'unlock' ? `🎁 +${c.minutes} min` : c.type === 'lock' ? '🔒 Lock' : `💌 “${esc(c.text)}”`;
   const doneFor = c => Object.entries(status).some(([dev, s]) => (c.target === 'all' || c.target === dev) && s.applied >= c.id);
   box.innerHTML = `<div class="card"><h3>🎮 Remote control</h3>
-    <label>Send to <select id="rcDev"><option value="all">All of ${esc(S.childName)}'s devices</option>${devs.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label>
+    <label>Send to <select id="rcDev"><option value="all">${S.childName ? 'All of ' + esc(S.childName) + '\'s devices' : 'All devices'}</option>${devs.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}</select></label>
     <div class="row"><button class="small-btn ok" data-rc="unlock" data-m="15">🎁 +15 min play</button><button class="small-btn ok" data-rc="unlock" data-m="30">🎁 +30 min play</button><button class="small-btn danger" data-rc="lock">🔒 Lock now</button></div>
     <div class="row rcpresets">${RC_PRESETS.map(p => `<button class="small-btn" data-msg="${esc(p)}">${esc(p)}</button>`).join('')}</div>
-    <div class="row"><input id="rcText" maxlength="100" placeholder="Type a message for ${esc(S.childName)}"><button class="small-btn" id="rcSend">💌 Send</button></div>
+    <div class="row"><input id="rcText" maxlength="100" placeholder="${S.childName ? 'Type a message for ' + esc(S.childName) : 'Type a message'}"><button class="small-btn" id="rcSend">💌 Send</button></div>
     <p class="muted" id="rcNote">The tablet checks about once a minute. The iPad checks while Learning Gate is open.</p>
     ${devLines ? `<ul class="rclist">${devLines}</ul>` : ''}
     ${cmds.length ? `<p class="muted"><b>Recent:</b> ${cmds.map(c => `${label(c)} ${fmt(c.id)} ${doneFor(c) ? '✅' : '⏳'}`).join(' · ')}</p>` : ''}</div>`;
