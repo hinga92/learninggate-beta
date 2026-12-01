@@ -8,10 +8,11 @@ const KID = () => esc((typeof S !== 'undefined' && S.childName) || 'your child')
 
 const GUIDE = [
   ['What Learning Gate is', `
-    <p>Learning Gate keeps __KID__'s tablet or iPad on a friendly learning screen. __KID__ answers a few questions (Kindergarten to Grade 5) or reads a real book to <b>earn play time</b> on the apps you choose. Learning comes first, and the app rewards without punishing.</p>
-    <ul><li><b>Learning Gate app</b> on the child's tablet or iPad: questions, Pip's Stories, the bedtime story, real-book reading, challenges, the lock, Help and study calls.</li>
+    <p>Learning Gate keeps __KID__'s tablet, iPad or iPhone on a friendly learning screen. __KID__ answers a few questions (Kindergarten to Grade 5) or reads a real book to <b>earn play time</b> on the apps you choose. Learning comes first, and the app rewards without punishing.</p>
+    <ul><li><b>Learning Gate app</b> on the child's device: questions, Pip's Stories, the bedtime story, real-book reading, challenges, Help and study calls. The <b>lock</b> (other apps wait until learning is done) works on the <b>Android tablet app</b>; on an iPad or iPhone, use Guided Access.</li>
     <li><b>Grown-ups area</b> (this area, behind your PIN): settings, progress cards and parent controls.</li>
-    <li><b>Optional, your own Google Sheet</b> ("family kit"): shares progress between devices, gives you a dashboard on your phone with remote control, and sends a weekly email. It lives in <b>your</b> Google account; nobody else, including the people who make the app, can see it.</li></ul>
+    <li><b>Optional, your own Google Sheet</b> ("family kit"): shares progress between devices, gives you a dashboard on your phone with remote control, and sends a weekly email. It lives in <b>your</b> Google account; nobody else, including the people who make the app, can see it.</li>
+    <li><b>Optional, your own phone:</b> follow progress and send play time, a lock or a message (see "Your own phone: progress and remote control").</li></ul>
     <p>Questions follow the California standards for each grade, Kindergarten to Grade 5 (Common Core math and English, which most US states share, CA NGSS science and CA History–Social Science, plus arts and health). ${Object.keys(SKILLS).length} skills in all; each child only sees the ones for their grade. Skills your child finds hard come up more often, and each skill has its own level (see "Sight words and levels").</p>`],
   ['First-time setup', `
     <p>The first time the app opens, it asks <b>whose device is this?</b> Pick <b>👧 My child's device</b> for your child's tablet, iPad or iPhone, or <b>📱 My phone (grown-up)</b> for your own phone (see "Your own phone: progress and remote control").</p>
@@ -19,10 +20,10 @@ const GUIDE = [
     <ol><li>Your child's first name (or a nickname) and grade: <b>Kindergarten to Grade 5</b>.</li>
     <li>A <b>grown-up PIN</b> of 4 or 6 digits (6 is stronger). It stays on that device; each device has its own.</li>
     <li>Who your child calls with the 🆘 Help button (or <b>Skip for now</b> and add it later), and up to 3 optional <b>study-call helpers</b> (name and WhatsApp number).</li>
-    <li>Play rules (questions per unlock, minutes earned, daily limit), <b>rest time</b> and <b>bedtime-story time</b>.</li>
+    <li>Play rules (questions per unlock, 3–20; minutes earned, 5–120; daily limit), <b>rest time</b> and <b>bedtime-story time</b>. A number outside the range is refused with a message, never quietly changed.</li>
     <li>An optional <b>class sight-word list</b> from the teacher.</li></ol>
     <p>All of it can be changed later here in Grown-ups. <b>👧 Child, grade and sight words</b> has a button to run the wizard again.</p>
-    <p><b>On an Android tablet</b>, then tap <b>Fix</b> next to each ⚠️ in <b>Tablet setup</b> (Home app, display over other apps, microphone, usage access…) and tick the apps your child may use after learning. For <b>Don't let Android put this app to sleep</b>, Fix opens Android's battery list: find Learning Gate (you may need to switch the list to <b>All apps</b>) and choose <b>Don't optimize</b> or <b>Unrestricted</b>. The lock only works while Learning Gate is the tablet's <b>Home app</b>: a copy that isn't the Home app (for example a test copy next to another Learning Gate) never pulls itself in front of other apps. <b>On an iPad</b>, approve Screen Time and choose the apps that need learning first.</p>`],
+    <p><b>On an Android tablet</b>, then tap <b>Fix</b> next to each ⚠️ in <b>Tablet setup</b> (Home app, display over other apps, microphone, usage access…) and tick the apps your child may use after learning. For <b>Don't let Android put this app to sleep</b>, Fix opens Android's battery list: find Learning Gate (you may need to switch the list to <b>All apps</b>) and choose <b>Don't optimize</b> or <b>Unrestricted</b>. The lock only works while Learning Gate is the tablet's <b>Home app</b>: a copy that isn't the Home app (for example a test copy next to another Learning Gate) never pulls itself in front of other apps. <b>On an iPad or iPhone</b> (TestFlight beta), allow the microphone and speech recognition, and use <b>Guided Access</b> to keep your child in the app: the beta can't lock other apps yet.</p>`],
   ['Web preview or tablet app?', `
     <p>The <b>web page</b> (in Safari or Chrome) has all the learning: questions, Pip's Stories, the bedtime story, real-book reading and challenges. It <b>can't lock the device</b>: a browser page can't stop a child from opening other apps.</p>
     <ul><li><b>iPhone and iPad app (beta):</b> install Apple's free TestFlight app, then open https://testflight.apple.com/join/ef1TUVPk and tap Install. It has the same learning as the web page and keeps progress in the app. It doesn't lock other apps yet: use Guided Access (below).</li>
@@ -40,11 +41,21 @@ const GUIDE = [
     <li>Everything is read aloud in plain words: sums like 3/4 + 1/4 are read as "3 fourths plus 1 fourth", blanks as "blank", and a tapped answer never talks over the question.</li>
     <li><b>🆘 Help</b> works on every screen, even locked or at rest time. On an iPad it opens <b>FaceTime</b> (set the FaceTime address in the Help button card).</li>
     <li><b>⚙ Grown-ups</b> (top-right of home): hold it for about 1 second, then enter the PIN.</li>
-    <li><b>🔑 Grown-up key</b> (bottom-left on questions, stories, reading, challenges and results): press and hold it, enter the PIN, then choose Open Grown-ups, Stop and go home, Play now, or Parent mode. Progress so far is kept.</li></ul>`],
+    <li><b>🔑 Grown-up key</b> (bottom-left on questions, stories, reading, challenges and results): press and hold it, enter the PIN, then choose <b>Open Grown-ups</b>, <b>Stop and go home</b>, <b>Play now</b> (the minutes earned per unlock), <b>Parent mode 30 min</b> (the whole device, for you) or <b>Cancel, keep going</b>. Progress so far is kept.</li></ul>`],
+  ['The Grown-ups area at a glance', `
+    <p>Hold ⚙ for about 1 second and enter your PIN. On a child's device you'll find, from top to bottom:</p>
+    <ul><li><b>📚 Let __KID__ earn more play time today</b>: extra minutes to earn (see the next topic).</li>
+    <li><b>PIN</b>: change the grown-up PIN (4 or 6 digits). <b>Tablet setup</b> (Android) shows a ⚠️ and a Fix button for anything still missing.</li>
+    <li><b>🆘 Help button</b>: who __KID__ calls, FaceTime for iPad/iPhone, WhatsApp, and "never block WhatsApp".</li>
+    <li><b>📞 Study call</b>: up to 3 helpers. <b>📚 Reading, feelings and __MASCOT__ the owl</b>: book timer, play minutes per book, PIN check after reading, the feelings question, the owl's name, this week's reading log.</li>
+    <li><b>🏆 Trophies and treats</b>, <b>📡 Progress sync</b> (your Google Sheet, and <b>📱 Pair a parent phone</b>), <b>👧 Child, grade and sight words</b> (and running the setup wizard again).</li>
+    <li><b>Rules</b>: name, questions to unlock (3–20), minutes earned (5–120), daily limit, rest time, loudest volume, 🎤 microphone, read-aloud, subjects. On the Android tablet, the apps __KID__ may use after unlocking.</li>
+    <li><b>Right now</b>: lock now, give 30 minutes, parent mode, practice without unlocking. Then <b>Last 7 days</b>, <b>Skills</b>, and the cards for <b>📖 Pip's Stories</b>, <b>🌙 Bedtime story</b> and <b>🏠 Home library</b>.</li></ul>
+    <p>On a grown-up's own phone, Grown-ups only shows the guide, the PIN and the Sheet connection.</p>`],
   ['More play time today ("keep learning")', `
     <p>If your child wants to keep learning after the daily limit, give more minutes <b>to earn</b>, not free play:</p>
     <ul><li><b>Here:</b> the card <b>📚 Let __KID__ earn more play time today</b> at the top of Grown-ups → +30 or +60.</li>
-    <li><b>From your phone's dashboard</b> (if you set up your Sheet): Remote control → <b>📚 +30 / +60 min to earn</b> (asks your PIN).</li></ul>
+    <li><b>From your phone's dashboard link</b> (if you set up your Sheet): Remote control → <b>📚 +30 / +60 min to earn</b> (asks your <b>remote-control PIN</b>).</li></ul>
     <p>Questions or <b>I read a book</b> then earn play again until the extra minutes are used. Today only; rest time still applies.</p>`],
   ["Pip's Stories: books for every grade", `
     <p><b>📖 Pip's Stories</b> changes with the grade you chose. The shelf shows three tabs: <b>⬇ Easier</b>, <b>📚 My grade</b> and <b>🚀 Challenge</b>, and the book that fits best has a <b>⭐ Just right</b> badge.</p>
@@ -71,19 +82,19 @@ const GUIDE = [
   ['Sight words and levels', `
     <p><b>Sight words</b> come from the public-domain <b>Dolch lists</b> for the grade you chose: Kindergarten starts with pre-primer words, Grade 1 with pre-primer and primer words, Grade 2 with first-grade words. If your child's teacher sends home a class word list, paste it in <b>👧 Child, grade and sight words</b>: those words come first.</p>
     <p>Every sight word is tracked: <i>new → learning → known</i>. A word is <b>known</b> after it is read without help on 3 different days, then it comes back for review after 1, 3, 7, 14 and 30 days.</p>
-    <p><b>Levels:</b> each skill has level 1–3. New skills start at level 1 (Kindergarten, Grade 1) or level 2 (Grade 2). A skill moves up after <b>85%</b> or more right on the first try over the last 8–10 answers, and back down below <b>60%</b>. Kindergarten leaves out clearly Grade 1 skills (adding within 20, fact families, magic e…).</p>`],
+    <p><b>Levels:</b> each skill has level 1–3. New skills start at the level that fits the grade: level 1 for a skill from your child's own grade, higher for a skill from an earlier grade (up to level 3). A skill moves up after <b>85%</b> or more right on the first try over the last 8–10 answers, and back down below <b>60%</b>. Kindergarten leaves out clearly Grade 1 skills (adding within 20, fact families, magic e…).</p>`],
   ['🌙 Bedtime story', `
     <p>One calm, read-to-me story each night to build a bedtime routine. The <b>🌙 Bedtime story</b> button shows on home only during <b>story time</b> (set in setup; it works even during rest time).</p>
     <ul><li>Pip reads it aloud with the words lighting up, on a dark starry screen; the screen dims while it plays. Some stories use your child's name.</li>
     <li>One new story per night (14 stories in rotation). <b>Hear it again</b> is allowed but counts once. Its own <b>🌙 nights in a row</b> streak. It never unlocks play time.</li>
     <li>Change story time or turn it off in the <b>🌙 Bedtime story</b> card.</li></ul>`],
   ['📚 I read a book (real books)', `
-    <p>A timer for a real paper book. The setup wizard picks the minutes for the grade: 10 (Kindergarten), 15 (Grades 1–2), 20 (Grade 3), 25 (Grade 4) or 30 (Grade 5). Change it any time in Rules.</p>
+    <p>A timer for a real paper book. The setup wizard picks the minutes for the grade: 10 (Kindergarten), 15 (Grades 1–2), 20 (Grade 3), 25 (Grade 4) or 30 (Grade 5). Change it any time in Grown-ups → <b>📚 Reading, feelings and __MASCOT__ the owl</b> (5–60 minutes).</p>
     <ol><li><b>Which book?</b> Tap a recent book, a book from your <b>home library</b>, or <b>＋ A new book</b> and type the title.</li>
     <li>When time is up, check the title and confirm with the PIN.</li></ol>
     <p><b>Finished the whole book before the timer?</b> Tap <b>✅ I finished my book</b>. A grown-up enters the PIN, the minutes actually read are filled in (you can change them), and <b>Done</b> gives the full reward without a second PIN.</p>
     <p><b>Read a book without the timer?</b> On the start screen tap <b>📝 Already read one? Log it</b>, enter the PIN, then type the title and minutes.</p>
-    <p>It earns 3 stars and 15 minutes of play (unless the day's play is used up or it is rest time). If nobody checked when the time was up, the timer waits at 0:00: tap <b>Which book was it?</b> or <b>✖ Start over</b>.</p>`],
+    <p>It earns 3 stars and the play minutes set in the same card (<b>Play minutes earned per book</b>, 15 by default; 0 = log only), unless the day's play is used up or it is rest time. You can also turn off the PIN check after reading there. If nobody checked when the time was up, the timer waits at 0:00: tap <b>Which book was it?</b> or <b>✖ Start over</b>.</p>`],
   ['🏠 Home library (your paper books)', `
     <p>Your own paper books can live in the app as shelves (titles only, never the books' text). A new family starts with one <b>sample shelf of classic folk tales</b> that any library has.</p>
     <ol><li>Grown-ups → <b>🏠 Home library</b> → <b>＋ Add a book</b>: title, author, a shelf name (for example a series), and whether you read it together.</li>
@@ -92,23 +103,26 @@ const GUIDE = [
     <p>Each book moves through <b>To read → 🤝 Read together → ⭐ Read on their own → 🏅 Mastered</b>.</p>`],
   ['Feelings check-in and __MASCOT__', `
     <p>Once a day the app asks "How are you feeling today?" (happy, calm, tired, sad, mad, worried). It can be skipped. Sad, mad or worried gets a kind reply and buttons to call the Help grown-up or start a study call. It never blocks learning.</p>
-    <p><b>__MASCOT__</b> the owl grows with learning days: egg, hatchling, chick, baby owl, reading owl, graduate owl, star owl and royal owl. It only grows; it never gets sad or shrinks. Rename it in the 📚 Reading card.</p>`],
+    <p><b>__MASCOT__</b> the owl grows with learning days: egg, hatchling, chick, baby owl, reading owl, graduate owl, star owl and royal owl. It only grows; it never gets sad or shrinks. Rename it, or turn the daily feelings question off, in Grown-ups → <b>📚 Reading, feelings and __MASCOT__ the owl</b>.</p>`],
   ['Challenges, trophies and treats', `
     <p>Challenges are 10-question rounds that win trophies; they never unlock play time. A trophy needs 8 of 10 right on the first try (9 of 10 from level 4).</p>
-    <ul><li>Every 10 trophies earns a treat you choose (set it in <b>Trophies and treats</b>, then mark it given there).</li>
+    <ul><li>Every 10 trophies earns a treat you choose (in <b>🏆 Trophies and treats</b>: the treat, trophies per treat 3–50, then <b>Mark 1 treat as given</b>).</li>
+    <li>Limit challenges per day there (0 = no limit), and allow them during rest time for car rides if you like.</li>
     <li><b>Car mode</b> reads every question aloud and repeats it.</li></ul>`],
   ['Study calls with helpers', `
     <p>Add up to 3 helpers (a parent at work, a grandparent, an aunt abroad) with their <b>WhatsApp number including the country code</b>, in setup or in Grown-ups → 📞 Study call. A Google Meet link you reuse is optional.</p>
     <ol><li>__KID__ taps <b>📞 Study call</b>, then a helper's WhatsApp button (or Join our Google Meet), then the 🎥 video button.</li>
     <li>Share the screen. Tablet: Share screen → <b>Entire screen</b> → Start now. iPad: Share screen → Start Broadcast.</li>
     <li>Press Home to come back; the call keeps going.</li></ol>
-    <ul><li>Calls are never cut off by the lock. The study call closes itself 2 minutes after the call ends. Games stay locked.</li>
+    <ul><li>A study call keeps WhatsApp and Meet open for up to 60 minutes. While a study call or a 🆘 Help WhatsApp call is going, the tablet never pulls itself back over the call, even when locked. The study call closes itself 2 minutes after the call ends. Games stay locked.</li>
+    <li><b>iPad or iPhone:</b> turn Guided Access off before a study call (triple-click), or screen sharing can't start.</li>
     <li>On the child's WhatsApp: Privacy → Calls → <b>Silence unknown callers</b>, and keep only family in the contacts.</li></ul>`],
   ['Your Google Sheet: phone dashboard and weekly email (optional)', `
     <p>Without a Sheet, everything works on the one device. With your own copy of the <b>Learning Gate Sheet</b> ("family kit") you also get:</p>
     <ul><li><b>One progress on every device</b> (tablet and iPad share stars, trophies, levels, words, books and settings).</li>
     <li>A <b>dashboard on your phone</b> with remote control: +15/+30 minutes of play, minutes to earn, lock now, and quick messages. Commands need your <b>remote-control PIN</b>, which you set once on the phone dashboard (or in the app on your phone: 📡 Progress sync → Set remote-control PIN). Use a different PIN from the one on your child's devices.</li>
     <li>A <b>weekly email</b> on Sunday afternoon to you (and anyone you add to REPORT_TO in the script).</li></ul>
+    <p>Up to 8 devices can connect to one Sheet. If your Sheet's script is older than 0.3.2, update it first (FAMILY_SETUP.md, "Updating").</p>
     <p><b>How:</b> follow <b>FAMILY_SETUP.md</b> (about 10 minutes): make a copy of the Sheet in your Google account, paste the script, set your own long SECRET, deploy it as a web app, then paste the web app URL and SECRET in <b>📡 Progress sync</b> on each child device. For your own phone, see the next topic.</p>
     <p>The data stays in your Google Drive. Keep the Sheet's sharing <b>Restricted</b>, and don't rename its tabs.</p>`],
   ['Your own phone: progress and remote control', `
@@ -141,6 +155,8 @@ const GUIDE = [
     <li><b>Forgot the PIN:</b> the PIN can't be recovered. Remove and reinstall the app (progress on this device is lost unless it was shared to your Sheet).</li>
     <li><b>Progress sync says it couldn't send:</b> check the internet, that the URL ends in <b>/exec</b>, and that the SECRET is exactly the one in your script.</li>
     <li><b>After updating to 0.3.2, sync or remote control stopped working:</b> paste the new <b>LearningGateSync.gs</b> into your Sheet's script and deploy a new version (FAMILY_SETUP.md, "Updating"). Then set a remote-control PIN on your phone.</li>
+    <li><b>A number in Rules won't save:</b> questions to unlock must be 3–20 and minutes earned 5–120; the app says which one is out of range.</li>
+    <li><b>A study call or Help call jumped back to the learning screen:</b> update the app to 0.3.3 or later.</li>
     <li><b>The QR code doesn't open on my phone:</b> make sure the phone has internet, then try <b>📋 Copy link</b> and send the link to yourself. If it says the script is old, update it (FAMILY_SETUP.md, "Updating").</li>
     <li><b>My phone set itself up as a child's device:</b> Grown-ups → 📡 Progress sync → This device is: <b>Parent's phone</b>, then Save.</li>
     <li><b>Dashboard shows no devices:</b> finish one learning session on a device with sync on.</li>
