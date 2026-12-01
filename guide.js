@@ -1,6 +1,6 @@
 /* In-app User guide + About (Grown-ups area). Family edition: written for any family. */
 'use strict';
-const APP_VERSION = '0.4 (family beta)';
+const APP_VERSION = '0.4.2 (family beta)';
 const APP_DATE = 'November 2026';
 const APP_DEVELOPER = 'a parent, for families in our community';
 const MASCOT = () => (typeof S !== 'undefined' && S.mascotName) || 'Hoot';
@@ -22,7 +22,7 @@ const GUIDE = [
     <li>Play rules (questions per unlock, minutes earned, daily limit), <b>rest time</b> and <b>bedtime-story time</b>.</li>
     <li>An optional <b>class sight-word list</b> from the teacher.</li></ol>
     <p>All of it can be changed later here in Grown-ups. <b>👧 Child, grade and sight words</b> has a button to run the wizard again.</p>
-    <p><b>On an Android tablet</b>, then tap <b>Fix</b> next to each ⚠️ in <b>Tablet setup</b> (Home app, display over other apps, microphone, usage access…) and tick the apps your child may use after learning. The lock only works while Learning Gate is the tablet's <b>Home app</b>: a copy that isn't the Home app (for example a test copy next to another Learning Gate) never pulls itself in front of other apps. <b>On an iPad</b>, approve Screen Time and choose the apps that need learning first.</p>`],
+    <p><b>On an Android tablet</b>, then tap <b>Fix</b> next to each ⚠️ in <b>Tablet setup</b> (Home app, display over other apps, microphone, usage access…) and tick the apps your child may use after learning. For <b>Don't let Android put this app to sleep</b>, Fix opens Android's battery list: find Learning Gate (you may need to switch the list to <b>All apps</b>) and choose <b>Don't optimize</b> or <b>Unrestricted</b>. The lock only works while Learning Gate is the tablet's <b>Home app</b>: a copy that isn't the Home app (for example a test copy next to another Learning Gate) never pulls itself in front of other apps. <b>On an iPad</b>, approve Screen Time and choose the apps that need learning first.</p>`],
   ['Web preview or tablet app?', `
     <p>The <b>web page</b> (in Safari or Chrome) has all the learning: questions, Pip's Stories, the bedtime story, real-book reading and challenges. It <b>can't lock the device</b>: a browser page can't stop a child from opening other apps.</p>
     <ul><li><b>iPhone and iPad app (beta):</b> install Apple's free TestFlight app, then open https://testflight.apple.com/join/ef1TUVPk and tap Install. It has the same learning as the web page and keeps progress in the app. It doesn't lock other apps yet: use Guided Access (below).</li>
@@ -34,7 +34,7 @@ const GUIDE = [
     <ol><li>__KID__ taps <b>🚀 Let's learn!</b> Each question is read aloud. A wrong first try gives a hint; a second miss shows the answer and brings the skill back later.</li>
     <li>The reward screen shows the score and the minutes earned. <b>Let's play!</b> opens the apps you allowed, with a countdown.</li>
     <li>When time runs out, the device comes back here and locks again.</li></ol>
-    <ul><li>Defaults: 5 questions earn 20 minutes, up to 90 minutes a day (3 questions for Kindergarten; change them in Rules). When the day's play is used up, home says "Want to keep learning? Ask a grown-up" (see "More play time today").</li>
+    <ul><li>Defaults: 5 questions earn 20 minutes, up to 90 minutes a day (3 questions for Kindergarten; change them in Rules: 3 to 20 questions, 5 to 120 minutes). When the day's play is used up, home says "Want to keep learning? Ask a grown-up" (see "More play time today").</li>
     <li><b>Rest time</b> (default 8 pm–7 am): learning and play are closed; Help and the bedtime story still work.</li>
     <li><b>🔊☀️</b> changes volume (up to your limit) and brightness.</li>
     <li>Everything is read aloud in plain words: sums like 3/4 + 1/4 are read as "3 fourths plus 1 fourth", blanks as "blank", and a tapped answer never talks over the question.</li>

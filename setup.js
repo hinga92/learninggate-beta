@@ -70,8 +70,8 @@ const WZ_STEPS = [
       if (w.helpers.some(h => !PHONE_OK(h.num))) return 'Please enter WhatsApp numbers with the country code, like +1 555 123 4567.';
       if (w.helpers.some(h => h.num && !h.name)) return 'Please add a name for each WhatsApp number.'; }},
   {title: 'Time and play', html: w => `<div class="card"><h3>⏰ Play rules</h3>
-      <label>Questions to unlock play <input id="wQ" type="number" min="3" max="10" value="${w.questionsPerUnlock}"></label>
-      <label>Minutes of play earned each time <input id="wM" type="number" min="5" max="120" value="${w.minutesPerUnlock}"></label>
+      <label>Questions to unlock play (3–20) <input id="wQ" type="number" min="3" max="20" value="${w.questionsPerUnlock}"></label>
+      <label>Minutes of play earned each time (5–120) <input id="wM" type="number" min="5" max="120" value="${w.minutesPerUnlock}"></label>
       <label>Daily play limit, in minutes (0 = no limit) <input id="wD" type="number" min="0" max="600" value="${w.dailyMaxMinutes}"></label></div>
     <div class="card"><h3>🌙 Rest time and bedtime story</h3>
       <label>Rest time starts (no learning or play) <input id="wB1" type="time" value="${esc(w.bedtimeStart)}"></label>
@@ -79,7 +79,10 @@ const WZ_STEPS = [
       <label>Bedtime story from <input id="wS1" type="time" value="${esc(w.btFrom)}"></label>
       <label>Bedtime story until <input id="wS2" type="time" value="${esc(w.btTo)}"></label>
       <p class="muted">The 🌙 bedtime story is a calm read-to-me story, one per night. Its button shows only during story time, even in rest time. The 🆘 Help button works at any time.</p></div>`,
-    save: w => { w.questionsPerUnlock = Math.max(3, Math.min(10, +$('#wQ').value || 5)); w.minutesPerUnlock = Math.max(5, Math.min(120, +$('#wM').value || 20));
+    save: w => { const q = +$('#wQ').value, m = +$('#wM').value;
+      if (!Number.isInteger(q) || q < 3 || q > 20) return 'Questions to unlock must be a whole number from 3 to 20.';
+      if (!Number.isInteger(m) || m < 5 || m > 120) return 'Minutes of play earned must be a whole number from 5 to 120.';
+      w.questionsPerUnlock = q; w.minutesPerUnlock = m;
       w.dailyMaxMinutes = Math.max(0, Math.min(600, +$('#wD').value || 0));
       w.bedtimeStart = $('#wB1').value; w.bedtimeEnd = $('#wB2').value; w.btFrom = $('#wS1').value; w.btTo = $('#wS2').value;
       if (![w.bedtimeStart, w.bedtimeEnd, w.btFrom, w.btTo].every(TIME_OK)) return 'Please fill in all four times.'; }},
