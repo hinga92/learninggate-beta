@@ -121,7 +121,7 @@ const GUIDE = [
     <p>Without a Sheet, everything works on the one device. With your own copy of the <b>Learning Gate Sheet</b> ("family kit") you also get:</p>
     <ul><li><b>One progress on every device</b> (tablet and iPad share stars, trophies, levels, words, books and settings).</li>
     <li>A <b>dashboard on your phone</b> with remote control: +15/+30 minutes of play, minutes to earn, lock now, and quick messages. Commands need your <b>remote-control PIN</b>, which you set once on the phone dashboard (or in the app on your phone: 📡 Progress sync → Set remote-control PIN). Use a different PIN from the one on your child's devices.</li>
-    <li>A <b>weekly email</b> on Sunday afternoon to you (and anyone you add to REPORT_TO in the script).</li></ul>
+    <li>A <b>weekly email</b> on Sunday afternoon to you (and anyone you add to REPORT_TO in the script). It is sent from your own Google account, and its last line gives hello@learninggate.app for questions about the app.</li></ul>
     <p>Up to 8 devices can connect to one Sheet. If your Sheet's script is older than 0.3.2, update it first (FAMILY_SETUP.md, "Updating").</p>
     <p><b>How:</b> follow <b>FAMILY_SETUP.md</b> (about 10 minutes): make a copy of the Sheet in your Google account, paste the script, set your own long SECRET, deploy it as a web app, then paste the web app URL and SECRET in <b>📡 Progress sync</b> on each child device. For your own phone, see the next topic.</p>
     <p>The data stays in your Google Drive. Keep the Sheet's sharing <b>Restricted</b>, and don't rename its tabs.</p>`],

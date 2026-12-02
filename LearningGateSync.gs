@@ -368,7 +368,7 @@ function sendReport_(people, test) {
     readingHtml_(s, esc),
     levelsHtml_(s, esc),
     INCLUDE_FEELINGS && s.moods.length ? '<p><b>Feelings this week:</b> ' + s.moods.map(function (m) { return m.day + ' ' + (EMO[m.mood] || '') + ' ' + esc(m.mood); }).join(' · ') + '</p>' : '',
-    '<p style="color:#888;font-size:12px">Sent by Learning Gate from the family Google Sheet' + (test ? ' (test email, only to you)' : '') + '.</p>'
+    '<p style="color:#888;font-size:12px">Sent by Learning Gate from the family Google Sheet' + (test ? ' (test email, only to you)' : '') + '. Questions about Learning Gate? Write to <a href="mailto:hello@learninggate.app">hello@learninggate.app</a>.</p>'
   ].join('');
   people.forEach(function (p) {
     MailApp.sendEmail({to: p.email, subject: s.child + "'s learning week 🦉", name: 'Learning Gate',
