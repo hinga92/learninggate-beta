@@ -95,9 +95,11 @@ const guTip = document.createElement('div'); guTip.className = 'gutip'; guTip.te
 const _showGu = show;
 show = function (id) { const r = _showGu.apply(this, arguments); guKey.style.display = GU_SCREENS.includes(id) ? '' : 'none'; guTip.classList.remove('on'); return r; };
 let guHold = null;
-const guStart = e => { e.preventDefault(); guKey.classList.add('holding'); guHold = setTimeout(() => { guKey.classList.remove('holding'); guHold = null; askPin(ok => ok && openGrownupMenu(), 'Grown-up PIN'); }, 1500); };
+const guStart = e => { e.preventDefault(); if (guHold) return; guKey.classList.add('holding'); guHold = setTimeout(() => { guKey.classList.remove('holding'); guHold = null; askPin(ok => ok && openGrownupMenu(), 'Grown-up PIN'); }, 1500); };
 const guEnd = () => { guKey.classList.remove('holding'); if (guHold) { clearTimeout(guHold); guHold = null; guTip.classList.add('on'); setTimeout(() => guTip.classList.remove('on'), 1800); } };
-guKey.addEventListener('pointerdown', guStart); guKey.addEventListener('pointerup', guEnd); guKey.addEventListener('pointerleave', guEnd); guKey.addEventListener('pointercancel', guEnd);
+// Touch + mouse (not pointer events): newer Android WebViews no longer send pointer events for finger touches. touchstart's preventDefault stops the duplicate mouse events.
+guKey.addEventListener('touchstart', guStart, {passive: false}); guKey.addEventListener('touchend', guEnd); guKey.addEventListener('touchcancel', guEnd);
+guKey.addEventListener('mousedown', guStart); guKey.addEventListener('mouseup', guEnd); guKey.addEventListener('mouseleave', guEnd);
 guKey.addEventListener('contextmenu', e => e.preventDefault());
 
 const guModal = document.createElement('div'); guModal.className = 'modal'; guModal.id = 'guModal';

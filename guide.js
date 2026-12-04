@@ -1,6 +1,6 @@
 /* In-app User guide + About (Grown-ups area). Family edition: written for any family. */
 'use strict';
-const APP_VERSION = '0.6.0 (family beta)';
+const APP_VERSION = '0.6.1 (family beta)';
 const APP_DATE = 'November 2026';
 const APP_DEVELOPER = 'a parent, for families in our community';
 const MASCOT = () => (typeof S !== 'undefined' && S.mascotName) || 'Hoot';
@@ -166,6 +166,7 @@ const GUIDE = [
     <li><b>Known limits of the web page:</b> it is hosted on GitHub Pages, which can't send the "don't show this page inside other websites" header, and the page allows inline styles (never inline scripts). Neither exposes your child's data, which stays in the browser.</li></ul>`],
   ['Troubleshooting', `
     <ul><li><b>Can't open Grown-ups:</b> hold ⚙ (top-right of home) for about 1 second.</li>
+    <li><b>The 🔑 does nothing on an Android tablet:</b> update to 0.6.1 or later. A December 2026 Android System WebView update stopped older versions from noticing a held finger on the key. A quick tap shows a reminder; holding for about 1.5 seconds asks for the PIN.</li>
     <li><b>Forgot the PIN:</b> the PIN can't be recovered. Remove and reinstall the app (progress on this device is lost unless it was shared to your Sheet).</li>
     <li><b>Progress sync says it couldn't send:</b> check the internet, that the URL ends in <b>/exec</b>, and that the SECRET is exactly the one in your script.</li>
     <li><b>After updating to 0.3.2, sync or remote control stopped working:</b> paste the new <b>LearningGateSync.gs</b> into your Sheet's script and deploy a new version (FAMILY_SETUP.md, "Updating"). Then set a remote-control PIN on your phone.</li>
