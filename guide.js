@@ -1,6 +1,6 @@
 /* In-app User guide + About (Grown-ups area). Family edition: written for any family. */
 'use strict';
-const APP_VERSION = '0.4.2 (family beta)';
+const APP_VERSION = '0.6.0 (family beta)';
 const APP_DATE = 'November 2026';
 const APP_DEVELOPER = 'a parent, for families in our community';
 const MASCOT = () => (typeof S !== 'undefined' && S.mascotName) || 'Hoot';
@@ -79,6 +79,20 @@ const GUIDE = [
     <li><b>Grade 4:</b> place value to a million, multi-digit multiplication, division with remainders, factors and primes, equivalent fractions, decimals, angles, unit conversions; Greek and Latin roots, progressive tenses, fragments and run-ons.</li>
     <li><b>Grade 5:</b> decimal operations, powers of 10, adding fractions with different denominators, multiplying fractions, 2-digit division, volume, the coordinate plane, order of operations; perfect tenses and longer reading passages.</li></ul>
     <p>Science, social studies, arts and health questions follow the California standards for each grade. <b>🏆 Challenges</b> only show the challenges that fit the grade. Change the grade any time in <b>👧 Child, grade and sight words</b>.</p>`],
+  ['👨‍👩‍👧 Learn together: family lessons', `
+    <p><b>👨‍👩‍👧 Learn together</b> (home screen) has short lessons to do <b>with</b> your child, like the family letters schools send home. There are 26 lessons from Kindergarten to Grade 5, and your child sees the ones for their grade (6 in K, 12 in Grade 1, 14 in Grade 2, 11 in Grade 3, 12 in Grade 4, 9 in Grade 5).</p>
+    <ul><li><b>K–2:</b> teen numbers, make a ten, doubles, number bonds and fact families, story problems, the equal sign, tens and ones, telling time, shapes, sh/ch/th/wh, magic e, and retelling a story.</li>
+    <li><b>Grades 2–5 math:</b> multiplication as equal groups and arrays, division as sharing, fractions on a number line, area and perimeter, big numbers and rounding, equivalent fractions, decimals and money, two-step word problems, and volume (Grade 5).</li>
+    <li><b>Grades 2–5 reading:</b> main idea and details, context clues, prefixes and suffixes, summarizing a story (Somebody–Wanted–But–So–Then), and the author's purpose.</li>
+    <li>Changing the grade in Grown-ups → 👧 Child, grade and sight words changes the lessons shown.</li></ul>
+    <ol><li><b>👀 See it:</b> a worked example, read aloud, that shows the idea two ways (ten-frames, number bonds, arrays, fraction bars, number lines, area grids, place-value charts, short passages…). <b>🔄 New numbers</b> makes a fresh example (for reading lessons, a different text).</li>
+    <li><b>🤝 Together:</b> a hands-on activity with things from home (beans, bottle tops, an egg tray), ending with a <b>SAY IT</b> sentence your child says out loud (🎤 checks it when the microphone is on). Tap <b>👍 We did it together</b>.</li>
+    <li><b>⭐ Try it:</b> 5 practice problems, new numbers every time, checked by the app. They count as practice but never unlock play time.</li>
+    <li><b>🚗 Talk:</b> conversation starters for the car, the shop or the kitchen.</li></ol>
+    <ul><li><b>📬 For grown-ups</b> (top-right of a lesson) opens the family letter: what your child is learning and why, the worked example, words to know, the activity, talk ideas, bonus problems and tips. In a web browser it can be printed.</li>
+    <li>Each part finished gives a star; See it + Together + Try it gives a 🏅 lesson medal.</li>
+    <li>Grown-ups → <b>👨‍👩‍👧 Learn together</b>: see each lesson's progress, open any letter, turn the home button off, and pick <b>this week's lesson</b> (for example to match a letter from school). On Automatic, the app picks the lesson for the skills your child finds hardest.</li>
+    <li>All lessons are original Learning Gate content: no text, pictures or problems are copied from any school publisher.</li></ul>`],
   ['Sight words and levels', `
     <p><b>Sight words</b> come from the public-domain <b>Dolch lists</b> for the grade you chose: Kindergarten starts with pre-primer words, Grade 1 with pre-primer and primer words, Grade 2 with first-grade words. If your child's teacher sends home a class word list, paste it in <b>👧 Child, grade and sight words</b>: those words come first.</p>
     <p>Every sight word is tracked: <i>new → learning → known</i>. A word is <b>known</b> after it is read without help on 3 different days, then it comes back for review after 1, 3, 7, 14 and 30 days.</p>
